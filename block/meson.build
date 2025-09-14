@@ -20,6 +20,7 @@ block_ss.add(files(
   'io.c',
   'mirror.c',
   'nbd.c',
+  'niova.c',
   'null.c',
   'preallocate.c',
   'progress_meter.c',
@@ -40,7 +41,7 @@ block_ss.add(files(
   'throttle-groups.c',
   'write-threshold.c',
 ), zstd, zlib, gnutls)
-
+block_ss.add(dependency('uuid'))
 system_ss.add(when: 'CONFIG_TCG', if_true: files('blkreplay.c'))
 system_ss.add(files('block-ram-registrar.c'))
 
@@ -108,6 +109,7 @@ foreach m : [
   [libiscsi, 'iscsi', [files('iscsi.c'), libm]],
   [libnfs, 'nfs', files('nfs.c')],
   [libssh, 'ssh', files('ssh.c')],
+  [niova, 'niova', [files('niova.c'), niova_block]],
   [rbd, 'rbd', files('rbd.c')],
 ]
   if m[0].found()
